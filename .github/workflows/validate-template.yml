@@ -18,3 +18,11 @@ jobs:
       - name: Run local validation suite
         shell: pwsh
         run: ./scripts/test-local.ps1
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [validate-template]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.validate-template.result }}" = success
